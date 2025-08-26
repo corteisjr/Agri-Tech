@@ -8,6 +8,7 @@ Esta é uma API RESTful para gerenciar empresas, campanhas, técnicos e produtor
 
 - Node.js (>= 18)
 - Docker e Docker Compose
+- Express
 
 ### Instalação
 
@@ -103,6 +104,11 @@ Esta é uma API RESTful para gerenciar empresas, campanhas, técnicos e produtor
 - **Stored Procedures**: Implementada uma stored procedure para obter produtores por técnico.
 - **Triggers**: Criado um trigger para atualizar automaticamente a data de transferência de produtores.
 
-## Testes
+## Documentação da API
+
+A documentação interativa da API está disponível através do Swagger. Você pode acessá-la em [http://localhost:3000/api-docs](http://localhost:3000/api-docs).
+
+![Swagger UI](![alt text](image.png))
+
 
 Para testar a API, você pode usar as instruções de cURL fornecidas acima ou importar as requisições para o Postman.

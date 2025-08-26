@@ -1,0 +1,152 @@
+openapi: 3.0.0
+info:
+  title: Agri-Tech API
+  description: API para gerenciar empresas, campanhas, técnicos e produtores.
+  version: 1.0.0
+servers:
+  - url: http://localhost:3000
+paths:
+  /empresas:
+    post:
+      summary: Cadastrar uma nova empresa
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                nome:
+                  type: string
+                cnpj:
+                  type: string
+                telefone:
+                  type: string
+                email:
+                  type: string
+      responses:
+        '201':
+          description: Empresa criada com sucesso
+        '400':
+          description: Erro de validação
+  /campanhas:
+    post:
+      summary: Cadastrar uma nova campanha
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                nome:
+                  type: string
+                empresa_id:
+                  type: integer
+                data_inicio:
+                  type: string
+                  format: date
+                data_fim:
+                  type: string
+                  format: date
+      responses:
+        '201':
+          description: Campanha criada com sucesso
+        '400':
+          description: Erro de validação
+  /tecnicos:
+    post:
+      summary: Cadastrar um novo técnico
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                nome:
+                  type: string
+                campanha_id:
+                  type: integer
+      responses:
+        '201':
+          description: Técnico cadastrado com sucesso
+        '400':
+          description: Erro de validação
+  /produtores:
+    post:
+      summary: Cadastrar um novo produtor
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                nome:
+                  type: string
+                localizacao:
+                  type: string
+      responses:
+        '201':
+          description: Produtor cadastrado com sucesso
+        '400':
+          description: Erro de validação
+  /produtores/atribuir:
+    post:
+      summary: Atribuir um produtor a um técnico
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                produtor_id:
+                  type: integer
+                tecnico_id:
+                  type: integer
+                campanha_id:
+                  type: integer
+      responses:
+        '201':
+          description: Produtor atribuído com sucesso
+        '400':
+          description: Erro de validação
+  /produtores/transferir:
+    put:
+      summary: Transferir um produtor de um técnico para outro
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                produtor_id:
+                  type: integer
+                tecnico_antigo_id:
+                  type: integer
+                tecnico_novo_id:
+                  type: integer
+                campanha_id:
+                  type: integer
+      responses:
+        '200':
+          description: Produtor transferido com sucesso
+        '400':
+          description: Erro de validação
+  /tecnicos/{id}/produtores:
+    get:
+      summary: Listar produtores de um técnico
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Lista de produtores
+        '400':
+          description: Erro de validação

@@ -1,6 +1,9 @@
 const express = require("express");
 const bodyParser = require("body-parser");
 require("dotenv").config();
+const swaggerUi = require("swagger-ui-express");
+const YAML = require("yamljs");
+const swaggerDocument = YAML.load("./swagger.yaml");
 const { Pool } = require("pg");
 
 // Initialize express app
@@ -16,7 +19,8 @@ const pool = new Pool({
   port: process.env.DB_PORT,
 });
 
-// Endpoint to create a new company
+app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerDocument));
+
 const { check, validationResult } = require("express-validator");
 
 app.post(
