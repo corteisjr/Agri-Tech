@@ -22,7 +22,16 @@ Esta é uma API RESTful para gerenciar empresas, campanhas, técnicos e produtor
    npm install
    ```
 
-3. Inicie o serviço do PostgreSQL com Docker Compose:
+3. Crie um arquivo `.env` na raiz do projeto com as seguintes configurações:
+   ```env
+   DB_USER=agri_user
+   DB_HOST=localhost
+   DB_DATABASE=database_name
+   DB_PASSWORD=database_password
+   DB_PORT=5432
+   ```
+
+4. Inicie o serviço do PostgreSQL com Docker Compose:
    ```bash
    docker compose up -d
    ```
@@ -87,6 +96,12 @@ Esta é uma API RESTful para gerenciar empresas, campanhas, técnicos e produtor
   ```bash
   curl -X GET http://localhost:3000/tecnicos/1/produtores
   ```
+
+## Otimizações SQL
+
+- **Índices**: Foram criados índices para melhorar o desempenho das consultas.
+- **Stored Procedures**: Implementada uma stored procedure para obter produtores por técnico.
+- **Triggers**: Criado um trigger para atualizar automaticamente a data de transferência de produtores.
 
 ## Testes
 
